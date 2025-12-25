@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Güncellemesi: 29.08.2024</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        body { background-color: #010409; color: #e6edf3; font-family: -apple-system, sans-serif; overflow-x: hidden; }
+        .gh-card { background-color: #0d1117; border: 1px solid #30363d; border-radius: 12px; }
+        .terminal-text { font-family: 'Courier New', monospace; }
+        #birthday-section { display: none; animation: fadeIn 1s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body class="p-4 max-w-md mx-auto">
+
+    <div class="text-center mb-8 pt-4">
+        <h1 class="text-4xl font-extrabold text-white tracking-tighter mb-2">29.08.2024</h1>
+        <div class="h-1 w-24 bg-blue-500 mx-auto rounded-full"></div>
+        <p class="text-gray-500 text-xs mt-2 uppercase tracking-widest">Sistem Başlatma Tarihi</p>
+    </div>
+
+    <div class="gh-card p-4 mb-6 border-l-4 border-l-blue-500">
+        <div class="text-xs terminal-text text-blue-400 mb-1">> status: pending_recovery</div>
+        <div class="text-sm text-gray-300 italic">"Görülmeyen kayıtlar sistem hafızasından geri çağrılıyor..."</div>
+    </div>
+
+    <div class="mb-6">
+        <button onclick="showBirthday()" class="w-full gh-card p-4 flex items-center justify-between hover:bg-[#161b22] transition-all group">
+            <div class="flex items-center gap-3">
+                <i class="fas fa-sync-alt text-blue-500 group-hover:rotate-180 transition-transform duration-500"></i>
+                <span class="font-bold text-sm">Yeniden Dene (Eski Verileri Geri Yükle)</span>
+            </div>
+            <i class="fas fa-chevron-right text-gray-600 text-xs"></i>
+        </button>
+    </div>
+
+    <div id="birthday-section" class="gh-card p-6 mb-6 border-t-4 border-t-yellow-500 bg-yellow-500/5">
+        <h2 class="text-yellow-500 font-bold mb-3 flex items-center gap-2">
+            <i class="fas fa-moon"></i> Kurtarılan Kayıt: Doğum Günü Mesajı
+        </h2>
+        <div class="text-gray-300 text-sm leading-relaxed border-l-2 border-gray-700 pl-4 py-2 italic">
+            "İyiki dogdun nice mutlu yıllara biliyorum duzgun bi sekilde kutlayamadım bununla beraber 2 oluyor farklı sartlarda kutlamak zorunda kaldım konusmayı kestigimiz zamanlara denk geldi sende farkındasındır bu sekilde kutlamak istemezdim biraz haksızlık var gibi hissediyorum sen duzgun bir sekilde kutlayabilme sansı bulmustun ben ise normal bir sekilde kutlayamadıgım icin borclu hissediyorum aslında bu mesajı yazmak istemezdim cunku biliyorsun dogum gunum gecti belkide bilmiyorsun birsey soylemek gercekten zor yazmamı istemediginide az cok biliyorum. Ay ne kadar uzakta olsada ısıgını gonderir benim icinde oyle dogum gunun her zaman ay ısıgı kadar ozel olsun"
+        </div>
+        <div class="mt-4 text-[10px] text-gray-500 text-right font-mono text-xs">> Log ID: #290824-HAKSIZLIK-FIXED</div>
+    </div>
+
+    <div class="gh-card p-5 border-t-2 border-t-[#30363d]">
+        <h3 class="font-bold mb-4 text-xs uppercase tracking-tight text-gray-400">Güncelleme Onayı (Merge Request)</h3>
+        
+        <div class="flex flex-col gap-3">
+            <button onclick="acceptUpdate()" class="w-full bg-[#238636] hover:bg-[#2ea043] text-white py-4 rounded-lg font-bold transition-all shadow-lg active:scale-95 text-base">
+                Güncelleştir (Sevmek istiyorum)
+            </button>
+
+            <button onclick="alert('İzin vermiyorum!')" class="w-full bg-transparent border border-[#30363d] text-gray-600 py-2 rounded-lg text-xs hover:bg-red-900/10 hover:text-red-500 transition-all active:scale-95">
+                Reddet (İzin istemiyorum)
+            </button>
+        </div>
+    </div>
+
+    <script>
+        function showBirthday() {
+            // Hafif ve şık konfeti patlatma
+            const duration = 3 * 1000;
+            const end = Date.now() + duration;
+
+            (function frame() {
+              confetti({
+                particleCount: 2,
+                angle: 60,
+                spread: 55,
+                origin: { x: 0 },
+                colors: ['#3b82f6', '#ffffff']
+              });
+              confetti({
+                particleCount: 2,
+                angle: 120,
+                spread: 55,
+                origin: { x: 1 },
+                colors: ['#eab308', '#ffffff']
+              });
+
+              if (Date.now() < end) {
+                requestAnimationFrame(frame);
+              }
+            }());
+            
+            // Bölümü göster ve odaklan
+            document.getElementById('birthday-section').style.display = 'block';
+            document.getElementById('birthday-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function acceptUpdate() {
+            alert('Sevmek istiyorum...');
+        }
+    </script>
+
+</body>
+</html>
